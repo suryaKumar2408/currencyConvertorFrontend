@@ -1,5 +1,6 @@
+const BACKEND_URL = "https://currencyconvertorbackend-1.onrender.com/api/convert"; // Render backend
+
 document.getElementById('convertButton').addEventListener('click', function () {
-    // Get the values from the form
     const fromCurrency = document.getElementById('from').value;
     const toCurrency = document.getElementById('to').value;
     const amount = parseFloat(document.getElementById('amount').value);
@@ -9,15 +10,13 @@ document.getElementById('convertButton').addEventListener('click', function () {
         return;
     }
 
-    // Prepare the request payload
     const requestBody = {
         from: fromCurrency,
         to: toCurrency,
         amount: amount
     };
 
-    // Send POST request to your backend API
-    fetch('http://localhost:8080/api/convert', {
+    fetch(BACKEND_URL, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -29,7 +28,6 @@ document.getElementById('convertButton').addEventListener('click', function () {
         if (data.error) {
             alert(data.error);
         } else {
-            // Display the converted amount
             document.getElementById('convertedAmount').innerText = data.convertedAmount.toFixed(2);
         }
     })
@@ -38,3 +36,4 @@ document.getElementById('convertButton').addEventListener('click', function () {
         console.error("Error:", error);
     });
 });
+
